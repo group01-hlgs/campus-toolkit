@@ -439,9 +439,9 @@ campus-toolkit/
 ## 貢獻與開發流程
 
 **主程式採封閉維護**：只有 takan003 與信任團隊可以開 PR／merge；**不接受外部 PR**。
-其他人可以 fork 本 repo 自行維護。**模組市集目前採邀請制**：只接受維護者主動邀請的作者投稿；
-未受邀請請勿直接送 PR，可先開 issue 說明需求。詳見
-[`CONTRIBUTING.md`](CONTRIBUTING.md)。
+其他人可以 fork 本 repo 自行維護。**模組市集採公開招募＋邀請審核**：任何人都可先到市集 repo
+開 issue（使用「模組投稿／邀請申請」表單）說明模組；維護者審核並邀請後才可送投稿 PR，
+未取得邀請的 PR 會關閉。詳見 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
 
 團隊成員的 commit 規範如下（詳見 [`AGENTS.md`](AGENTS.md)）：
 
