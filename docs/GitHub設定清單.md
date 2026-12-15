@@ -2,14 +2,16 @@
 
 這份清單是程式碼沒辦法代做的設定。三個 repo 的目標不同，保護強度也不同：
 
+> 2026-12-16 現況：A／B／C／H 已開啟 Private vulnerability reporting、Dependabot alerts 與 security updates；四個 repo 的 `main` 已設 branch protection（required PR、approvals 0、required checks：`verify`／`test`／`validate`／`module-check`、禁止 force push／刪除、enforce admins）。以下保留為日後核對清單。
+
 | Repo | 治理模式 | 外部 PR |
 |---|---|---|
 | `campus-toolkit`（A） | 封閉維護，只有信任團隊可 merge | 不接受；直接關閉 |
 | `module-sdk`（B） | 封閉維護，只有信任團隊可 merge | 原則上不接受 |
-| `campus-toolkit-marketplace`（C） | 邀請制＋PR 審核，僅受邀作者可投稿 | 受邀作者可送 `experimental`，維護者審核後才合併 |
+| `campus-toolkit-marketplace`（C） | 公開招募＋邀請審核＋PR 審核，取得邀請的作者可投稿 | 取得邀請的作者可送 `experimental`，維護者審核後才合併 |
 
 > 公開 repo **無法阻止別人按「New Pull Request」**；能控制的是「只有團隊能 merge」。
-> 外部 PR 請直接關閉。C 採邀請制：未受邀的投稿 PR 一律關閉，並回覆請先開 issue 取得邀請。
+> 外部 PR 請直接關閉。C 採公開招募＋邀請審核：任何人都可開 issue 申請，取得邀請後才可送 PR；未取得邀請的投稿 PR 一律關閉，並回覆請先開 issue 申請。
 
 ## 零、已完成：清除誤推送 commit
 
@@ -23,7 +25,7 @@
 Settings → Branches → Add branch protection rule（`main`）：
 
 - [ ] Require a pull request before merging
-- [ ] Require approvals：1
+- [ ] Require approvals：1（單人維護期間可設 0；2026-12-16 目前設 0）
 - [ ] Dismiss stale pull request approvals when new commits are pushed
 - [ ] Require conversation resolution before merging
 - [ ] Require status checks to pass：`verify`（workflow `CI` 的 job 名稱）
@@ -67,7 +69,7 @@ Settings → Branches → `main`：
 Settings → Branches → `main`：
 
 - [ ] Require a pull request before merging
-- [ ] Require approvals：1
+- [ ] Require approvals：1（單人維護期間可設 0；2026-12-16 目前設 0）
 - [ ] Require status checks：`validate`（workflow `Validate marketplace index` 的 job 名稱）
 - [ ] Require conversation resolution
 - [ ] Restrict who can push：只選信任團隊
@@ -84,6 +86,16 @@ Settings → Branches → `main`：
 - [ ] Settings → Tags／Rulesets：保護 `v*`
 - [ ] 外部 PR 只能新增或變更 `status=experimental` 的模組；既有 `official`／`reviewed` 不可由 fork PR 修改（CI 會擋）
 
+## 三之一、H `campus-toolkit-module-template`
+
+Settings → Branches → `main`：
+
+- [ ] Require a pull request before merging（approvals 可設 0）
+- [ ] Require status checks：`module-check`（workflow `CI` 的 job 名稱）；分支須跟上最新
+- [ ] Do not allow force pushes／deletions
+- [ ] Settings → Code security：啟用 Dependabot alerts／security updates、Private vulnerability reporting
+- [ ] 維持 Template repository 設定與 GitHub Actions CI
+
 ## 四、標籤與版本
 
 - [ ] A：`v0.xxx` 標籤由維護者在 release commit 建立
@@ -99,14 +111,14 @@ Settings → Branches → `main`：
 2. 回覆：
 
    > 本專案由信任團隊維護，不接受外部 PR。  
-   > 請 fork 本 repo 自行維護。模組市集目前採邀請制，若要投稿請先開 issue 詢問。
+   > 請 fork 本 repo 自行維護。模組市集採公開招募＋邀請審核，若要投稿請先開 issue 申請邀請。
 
 ### C
 
-1. 先確認作者是維護者主動邀請的對象；未受邀的 PR 直接關閉。
-2. 確認受邀 PR 的 `status` 是 `experimental`、CI 通過。
+1. 先確認作者已開 issue 申請並取得維護者邀請；未取得邀請的 PR 直接關閉。
+2. 確認投稿 PR 的 `status` 是 `experimental`、作者簽章有效、CI 通過。
 3. 依 `docs/投稿與審核流程.md` 人審。
-4. 通過才由維護者改成 `reviewed`／`official` 並 merge。
+4. 通過才由維護者改成 `reviewed`（保留作者簽章）／`official` 並 merge。
 5. 不通過就維持 `experimental` 或關閉 PR，並留下原因。
 
 ## 六、已加入 repo 的項目

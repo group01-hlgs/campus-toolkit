@@ -22,9 +22,11 @@
 
 模組與主程式分開治理：
 
-1. **正式上架**：投稿到
-   [`campus-toolkit-marketplace`](https://github.com/takan003/campus-toolkit-marketplace)。
-   外部 PR 只能送 `experimental`；維護者審核後才會改成 `reviewed`／`official`。
+1. **正式上架**：市集採公開招募＋邀請審核。任何人都可先到
+   [`campus-toolkit-marketplace`](https://github.com/takan003/campus-toolkit-marketplace)
+   開 issue（使用「模組投稿／邀請申請」表單）申請；維護者審核並邀請後才可送投稿 PR。
+   投稿 PR 只能送 `experimental`；維護者審核後才會改成 `reviewed`／`official`。
+   未取得邀請的 PR 會被關閉。
 2. **自用模組**：把模組放進自己 fork 的 `src/modules/`，用
    `npm run module:link -- <路徑> --copy --watch` 或手動複製。
    local 模組不受市集規範，由 fork 主人自行承擔。

@@ -173,13 +173,13 @@ GitHub repo**（P1-10 lock-only）。模組檔案由 build 前 `scripts/material
 1. **主程式 A 採封閉維護**：只有 takan003 與信任團隊可以開 PR／merge；其他人只能 fork 最新版並同步更新。**主程式不接受外部 PR**；外部修改需求請開 issue，或在 fork 自行維護。
 1. **模組作者自己的 repo** 的 PR／審核由作者自行管理，不屬於本專案治理；正式上架走 C，或把模組放進自己 fork 的 `src/modules`。
 1. **E／F／G** 是官方範例模組，由信任團隊維護；仍須走 A／B 的 `module:check`、lint、版本與 changelog 流程。
-1. 第三方模組採**「邀請投稿、審核上架」**：市集目前只接受維護者主動邀請的作者；受邀者可在自己的 repo 撰寫，投稿到 C 後仍須通過最低限度安全審核，才可標為「已審核社群」。C 採邀請制＋PR 審核：受邀 PR 只能送 `experimental`，維護者審核後才改 `reviewed`／`official`；未受邀的 PR 一律關閉。
+1. 第三方模組採**「公開招募、邀請審核」**：任何人都可先在 C 開 issue（使用「模組投稿／邀請申請」表單）說明模組；維護者審核並邀請後，作者才可在自己的 repo 撰寫並投稿到 C，通過最低限度安全審核才可標為「已審核社群」。C 採邀請審核＋PR 審核：取得邀請的投稿 PR 只能送 `experimental`，維護者審核後才改 `reviewed`／`official`；未取得邀請的 PR 一律關閉。
 1. **兩層信任**：`module.lock.json`（市集）的 `source` 以 `market:` 開頭者屬市集模組，受上述審核與安裝檢查約束；`module.lock.local.json`（本機）的 `link-copy:`／`copy:`／其他 local 來源屬 fork 主人自用模組，**不受市集規範**，主人自行承擔。手動把資料夾放進 `src/modules` 也屬於 local。
 1. 市集狀態固定三種：
    - **官方**：信任團隊維護，可直接使用。
-   - **已審核社群**：受邀作者，通過掃描＋人審＋簽章綁定，學校可安裝。
-   - **實驗**：未審核，只供測試，不建議 production 安裝。
-1. **未審核模組不得進入 production（限市集模組）**；若未來要「不審查也能上架」，必須先做 v2 隔離執行，不能直接放寬。local 自用模組不適用此條。
+   - **已審核社群**：取得邀請的作者，通過掃描＋人審＋簽章綁定，學校可安裝。
+   - **實驗**：未審核，只供測試，不建議正式安裝。
+1. **`experimental` 不建議在 production 安裝**：目前安裝頁需明確按「仍要安裝」才會安裝；正式環境可設 `MODULE_MARKET_REQUIRE_SIGNATURE=1` 拒絕未簽章套件（仍不阻擋有簽章的 `experimental`）。學校端信任第三方 `reviewed` 模組需設定 `MODULE_MARKET_TRUSTED_KEYS`，步驟見 `docs/學校安裝已審核社群模組.md`。local 自用模組不適用市集規範。
 1. **安裝／卸載模組**需 `modules` 權限；屬性分級已退役，預設全體管理員皆可。高風險環境可用 `MODULE_MARKET_INSTALL_ADMINS`（逗號分隔 uid／email）限縮，未設定時不限制。
 1. **核心個資集合對模組唯讀**（名冊四表＋學生個人資料三表）；模組自有集合須在 `dataCollections` 宣告，設施集合（公告／行事曆）一律走掛勾函式。v2 以 `scopedDb` 在 runtime 執行；模組 API context 內的 `getAdminDb()` 也會自動套用 `scopedDb`（宿主內部改用 `getAdminDbRaw()`）。
 1. **模組 API 由宿主 runtime wrapper 強制**：薄轉接檔會自動包上 body 大小上限、rate limit（可選 Upstash 跨實例）、CSRF、完整 session、路徑角色與非管理端 module gate；模組頁面另有 server-side session／角色／module gate，且 page／layout 在 module context 內執行，`getAdminDb()` 也會套用 `scopedDb`。模組仍須自己寫三件套，但不再是唯一防線。
