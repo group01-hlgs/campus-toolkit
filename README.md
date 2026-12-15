@@ -292,6 +292,23 @@ gcloud projects add-iam-policy-binding <專案ID> \
 
 也可在 **Google Cloud Console**（不是 Firebase Console 的服務帳號頁）→ 左側「IAM」→ 找到該服務帳號 → 編輯 → 新增角色 → 搜尋 **Monitoring Viewer**（角色 ID `roles/monitoring.viewer`，位於 Monitoring／Cloud Monitoring 分類；Console 顯示名稱不是「Cloud Monitoring Viewer」）→ 儲存。授予角色需專案 **Owner**。
 
+### 模組市集與信任金鑰（安裝外部 `reviewed` 模組時才需要）
+
+官方模組 E／F／G 的簽章公鑰已內建，不需要任何設定。若要從市集安裝第三方「已審核社群（`reviewed`）」模組，學校必須在環境變數 `MODULE_MARKET_TRUSTED_KEYS` 追加該模組的公鑰（單行 JSON：模組代碼 → 公鑰陣列）；否則安裝會出現「沒有釘選公鑰」。
+
+```bash
+# 在市集 repo 產生目前 official／reviewed 模組的信任金鑰 JSON
+node scripts/manage-keys.mjs export-trust --pretty
+```
+
+```text
+MODULE_MARKET_TRUSTED_KEYS={"helloModule":["MCowBQYDK2VwAyEA..."]}
+```
+
+設定位置：本機 `.env.local`（改完重啟）、Vercel Environment Variables 或 Firebase App Hosting 環境變數（改完 Redeploy）。金鑰新增、輪替、撤銷與常見錯誤處理詳見 [`docs/學校安裝已審核社群模組.md`](docs/學校安裝已審核社群模組.md)；`.env.example` 也有範例。
+
+> `MODULE_MARKET_REQUIRE_SIGNATURE=1` 可讓正式安裝拒絕未簽章套件（只要求簽章，不會阻擋有簽章的 `experimental` 模組；實驗模組仍不建議在正式環境安裝）。
+
 ## Firebase 專案設定
 
 1. **建立專案**：Firebase Console 新增專案（Analytics 可關）。
@@ -435,7 +452,7 @@ campus-toolkit/
 4. `git push` 並開 PR。
 
 CI（`.github/workflows/ci.yml`）會跑 `npm run lint` 與模組測試；維護者請在 GitHub
-**Settings → Branches** 把 `CI / verify` 設為 required status check。完整設定見
+**Settings → Branches** 把 `verify` 設為 required status check。完整設定見
 [`docs/GitHub設定清單.md`](docs/GitHub設定清單.md)。
 
 ## 文件
@@ -450,6 +467,8 @@ CI（`.github/workflows/ci.yml`）會跑 `npm run lint` 與模組測試；維護
 - [`AGENTS.md`](AGENTS.md) — 模組信任模型（B+）、開發流程與 UI 規範
 - [`docs/GitHub設定清單.md`](docs/GitHub設定清單.md) — branch protection／required checks 等手動設定
 - [`docs/公開前檢查表.md`](docs/公開前檢查表.md) — 發布當天照著打勾的操作清單
+- [`docs/公開邀請前就緒檢查.md`](docs/公開邀請前就緒檢查.md) — 公開邀請外部模組作者前的 P0／P1 待辦
+- [`docs/學校安裝已審核社群模組.md`](docs/學校安裝已審核社群模組.md) — `MODULE_MARKET_TRUSTED_KEYS` 信任金鑰設定、輪替與撤銷
 - [module-sdk](https://github.com/takan003/module-sdk) — 模組開發 SDK（`module:check`／影子 tsc）
 - [campus-toolkit-marketplace](https://github.com/takan003/campus-toolkit-marketplace) — 模組市集
 

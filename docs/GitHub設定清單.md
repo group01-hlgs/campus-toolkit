@@ -26,7 +26,7 @@ Settings → Branches → Add branch protection rule（`main`）：
 - [ ] Require approvals：1
 - [ ] Dismiss stale pull request approvals when new commits are pushed
 - [ ] Require conversation resolution before merging
-- [ ] Require status checks to pass：`CI / verify`
+- [ ] Require status checks to pass：`verify`（workflow `CI` 的 job 名稱）
 - [ ] Require branches to be up to date before merging
 - [ ] Restrict who can push to matching branches：只選信任團隊
 - [ ] Do not allow force pushes
@@ -49,7 +49,7 @@ Settings → Branches → Add branch protection rule（`main`）：
 Settings → Branches → `main`：
 
 - [ ] Require a pull request before merging
-- [ ] Require status checks：`CI / test`
+- [ ] Require status checks：`test`（workflow `CI` 的 job 名稱）
 - [ ] Restrict who can push：只選信任團隊
 - [ ] Do not allow force pushes／deletions
 
@@ -68,7 +68,7 @@ Settings → Branches → `main`：
 
 - [ ] Require a pull request before merging
 - [ ] Require approvals：1
-- [ ] Require status checks：`Validate marketplace index / validate`
+- [ ] Require status checks：`validate`（workflow `Validate marketplace index` 的 job 名稱）
 - [ ] Require conversation resolution
 - [ ] Restrict who can push：只選信任團隊
 - [ ] Do not allow force pushes／deletions
@@ -82,7 +82,7 @@ Settings → Branches → `main`：
 - [ ] Settings → Code security：啟用 Secret scanning 與 Push protection
 - [ ] Settings → Code security：啟用 Private vulnerability reporting
 - [ ] Settings → Tags／Rulesets：保護 `v*`
-- [ ] 外部 PR 的 `status` 只能是 `experimental`（CI 會擋 `official`／`reviewed`）
+- [ ] 外部 PR 只能新增或變更 `status=experimental` 的模組；既有 `official`／`reviewed` 不可由 fork PR 修改（CI 會擋）
 
 ## 四、標籤與版本
 
