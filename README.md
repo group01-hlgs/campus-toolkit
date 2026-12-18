@@ -469,6 +469,7 @@ CI（`.github/workflows/ci.yml`）會跑 `npm run lint` 與模組測試；維護
 - [`docs/公開前檢查表.md`](docs/公開前檢查表.md) — 發布當天照著打勾的操作清單
 - [`docs/公開邀請前就緒檢查.md`](docs/公開邀請前就緒檢查.md) — 公開邀請外部模組作者前的 P0／P1 待辦
 - [`docs/學校安裝已審核社群模組.md`](docs/學校安裝已審核社群模組.md) — `MODULE_MARKET_TRUSTED_KEYS` 信任金鑰設定、輪替與撤銷
+- [`docs/後續工作清單.md`](docs/後續工作清單.md) — 公開邀請與正式發布前的整合待辦清單
 - [module-sdk](https://github.com/takan003/module-sdk) — 模組開發 SDK（`module:check`／影子 tsc）
 - [campus-toolkit-marketplace](https://github.com/takan003/campus-toolkit-marketplace) — 模組市集
 
