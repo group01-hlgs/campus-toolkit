@@ -72,7 +72,7 @@ const MODULE_STATUS_META: Record<
   NonNullable<MarketModuleEntry["status"]>,
   { label: string; className: string }
 > = {
-  official: { label: "官方", className: "border-success/60 text-success" },
+  official: { label: "示範（原創）", className: "border-success/60 text-success" },
   reviewed: { label: "已審核社群", className: "border-primary/60 text-primary" },
   experimental: { label: "實驗", className: "border-warning/60 text-warning" },
 };
