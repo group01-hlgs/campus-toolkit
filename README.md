@@ -294,7 +294,7 @@ gcloud projects add-iam-policy-binding <專案ID> \
 
 ### 模組市集與信任金鑰（安裝外部 `reviewed` 模組時才需要）
 
-官方模組 E／F／G 的簽章公鑰已內建，不需要任何設定。若要從市集安裝第三方「已審核社群（`reviewed`）」模組，學校必須在環境變數 `MODULE_MARKET_TRUSTED_KEYS` 追加該模組的公鑰（單行 JSON：模組代碼 → 公鑰陣列）；否則安裝會出現「沒有釘選公鑰」。
+示範（原創）模組 E／F／G（狀態代碼 `official`）的簽章公鑰已內建，不需要任何設定。若要從市集安裝第三方「已審核社群（`reviewed`）」模組，學校必須在環境變數 `MODULE_MARKET_TRUSTED_KEYS` 追加該模組的公鑰（單行 JSON：模組代碼 → 公鑰陣列）；否則安裝會出現「沒有釘選公鑰」。
 
 ```bash
 # 在市集 repo 產生目前 official／reviewed 模組的信任金鑰 JSON
