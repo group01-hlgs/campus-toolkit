@@ -3,14 +3,14 @@
   "modules": [
     {
       "value": "identityTaxInquiry",
-      "version": "0.1.68",
+      "version": "0.1.69",
       "contractVersion": 1,
       "minHostVersion": "0.558",
-      "sha256": "c34d75805824afa5b782170683b4f8e21184d93e675937b2fd363cc5f58c9724",
-      "treeSha256": "29ad81d5aefffdb83a862376645af0d1cf42cc2cf92258a40869f33bce03fec3",
-      "source": "market:https://raw.githubusercontent.com/takan003/campus-toolkit-marketplace/main/releases/identityTaxInquiry-0.1.68.zip",
+      "sha256": "18951a2fa202c283ca4fa1d7fe11d58121a76781374ba585651cc05a52fcfb14",
+      "treeSha256": "48dcc30575741e9cc4b2215f91b736dee8f6f189b72b8d2edf8f3aa23e2d68a0",
+      "source": "market:https://raw.githubusercontent.com/takan003/campus-toolkit-marketplace/main/releases/identityTaxInquiry-0.1.69.zip",
       "installedAt": "2026-12-29",
-      "signature": "aC9qujiYhGEsDa/xiXtLjiaOvjfoEQRZQ+ZwFvdadtFDHOPoeH3SWPPITj6mKJTTr8CYcyyzS4vfdAS6cfDiBA==",
+      "signature": "TnMrF6ZMxYXxNdL8Os/7BF6lxqA5GtFNI6Fennhn0Pp72X2JdHzF5gaS4N8U9kTDkP6GQpOMPucAdltvVKzPAg==",
       "publicKey": "MCowBQYDK2VwAyEA/bIHYBb7hUie/fguMoXJ2vltikMkN+CPIyVZ5UbCwHE="
     },
     {
